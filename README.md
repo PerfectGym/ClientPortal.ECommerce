@@ -4,6 +4,8 @@ You can embedd E-commerce module to be a part of your own site.
 
 ## DEMO
 
+The examples use the [presentation flow](https://presentation.perfectgym.pl/ClientPortal2/ecommerce/0bf05b581). For your own site, use the SDK URL and IDs from your tenant.
+
 [Basic](https://perfectgym.github.io/ClientPortal.ECommerce/)
 
 [Redirecting from payment gate back to your page after payment](https://perfectgym.github.io/ClientPortal.ECommerce/returnUrl)
@@ -21,12 +23,12 @@ Go the the list of configured flows and find a script for embedding the flow:
 It should look like this:
 
 ```html
-<script src="https://yourcompany-perfectgym-address/ClientPortal2/sdk"></script>
+<script src="https://presentation.perfectgym.pl/ClientPortal2/sdk"></script>
 
 <!-- Initialize the component -->
 <script>
     PerfectGym.ECommerce.init({
-        flowId: '9e7eadc518',
+        flowId: '0bf05b581',
         element: '#ecommerce'
     });
 </script>
@@ -37,7 +39,7 @@ It should look like this:
 Include an SDK:
 
 ```html
-<script src="https://yourcompany-perfectgym-address/ClientPortal2/sdk"></script>
+<script src="https://presentation.perfectgym.pl/ClientPortal2/sdk"></script>
 ```
 
 Put this script somewhere at the end of your website `<body>` tag.
@@ -51,7 +53,7 @@ You can specify a language for the ecommerce flow.
 To do so, add `lang` query parameter with language of your choice (short ISO language code), for example:
 
 ```html
-<script src="https://yourcompany-perfectgym-address/ClientPortal2/sdk?lang=pl"></script>
+<script src="https://presentation.perfectgym.pl/ClientPortal2/sdk?lang=pl"></script>
 ```
 
 It works only for languages, that are enabled for your company.
@@ -77,9 +79,9 @@ For example:
 
 ```javascript
 PerfectGym.ECommerce.init({
-    flowId: '9e7eadc518',
+    flowId: '0bf05b581',
     element: '#ecommerce',
-    clubId: 1,
+    clubId: 10,
     returnUrl: 'https://my-club-site.com/thank-you-page.html',
     date: '2022-01-01'
 });
@@ -95,7 +97,7 @@ For example, for AngularJS application it would look something like this:
 
 ```js
 window.PerfectGym.ECommerce.init({
-    flowId: 'ed65ff14c',
+    flowId: '0bf05b581',
     element: '#main'
 }).then(ecommerce => {
     $scope.$on('$destroy', () => ecommerce.destroy());
